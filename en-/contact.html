@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Green Park Care</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f8f1;
+    color: #333;
+}
+
+header {
+    background: #176b3a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+nav {
+    background: #104c2b;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+.hero {
+    background: #d9efdc;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.hero h2 {
+    color: #176b3a;
+    font-size: 30px;
+}
+
+.container {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ccc;
+}
+
+h2 {
+    text-align: center;
+    color: #176b3a;
+}
+
+.contact-info {
+    background: #eff8ef;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+textarea {
+    height: 120px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #208348;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    margin-top: 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #104c2b;
+}
+
+#message {
+    margin-top: 15px;
+    color: green;
+    text-align: center;
+}
+
+footer {
+    background: #104c2b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌳 Green Park Care</h1>
+    <p>Public Park and Garden Maintenance Complaint Tracker</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="dates.html">Maintenance Dates</a>
+    <a href="contact.html">Contact Us</a>
+</nav>
+
+<section class="hero">
+    <h2>Contact Us</h2>
+    <p>We are here to listen and help improve our public parks.</p>
+</section>
+
+<section class="container">
+
+    <h2>Get In Touch</h2>
+
+    <div class="contact-info">
+        <h3>📍 Address</h3>
+        <p>Public Park Maintenance Department</p>
+    </div>
+
+    <div class="contact-info">
+        <h3>📧 Email</h3>
+        <p>greenparkcare@example.com</p>
+    </div>
+
+    <div class="contact-info">
+        <h3>📞 Phone</h3>
+        <p>Contact the local park maintenance office.</p>
+    </div>
+
+</section>
+
+<section class="container">
+
+    <h2>Send Us a Message</h2>
+
+    <form id="contactForm">
+
+        <label>Full Name</label>
+        <input type="text" id="name"
+        placeholder="Enter your full name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email"
+        placeholder="Enter your email" required>
+
+        <label>Subject</label>
+        <select id="subject" required>
+            <option value="">Select Subject</option>
+            <option>Park Maintenance</option>
+            <option>Complaint Enquiry</option>
+            <option>Suggestion</option>
+            <option>Other</option>
+        </select>
+
+        <label>Your Message</label>
+        <textarea id="description"
+        placeholder="Write your message here..."
+        required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+    <div id="message"></div>
+
+</section>
+
+<footer>
+    <p>© 2026 Green Park Care</p>
+    <p>Let's Make Our Parks Clean and Green! 🌱</p>
+</footer>
+
+<script>
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let contact = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        subject: document.getElementById("subject").value,
+        description: document.getElementById("description").value
+    };
+
+    let messages = JSON.parse(
+        localStorage.getItem("contactMessages") || "[]"
+    );
+
+    messages.push(contact);
+
+    localStorage.setItem(
+        "contactMessages",
+        JSON.stringify(messages)
+    );
+
+    document.getElementById("message").innerHTML =
+        "<h3>Thank You!</h3>" +
+        "<p>Your message has been saved successfully.</p>";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
